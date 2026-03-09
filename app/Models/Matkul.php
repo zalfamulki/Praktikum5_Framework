@@ -4,6 +4,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Matkul extends Model
 {
-protected $table = 'matkuls';
+protected $table = 'matkul';
 protected $guarded = [];
 }

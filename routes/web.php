@@ -1,7 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\DosenController;
 use App\Http\Controllers\MatkulController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -12,8 +16,8 @@ use App\Http\Controllers\MatkulController;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-Route::get('/matkul', [MatkulController::class, 'index']);
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
-});
+Route::resource('mahasiswa', MahasiswaController::class)->except(['show']);
+Route::resource('dosen', DosenController::class)->except(['show']);
+Route::resource('matkul', MatkulController::class)->except(['show']);
