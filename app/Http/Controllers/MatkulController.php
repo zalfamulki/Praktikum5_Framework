@@ -8,8 +8,8 @@ class MatkulController extends Controller
 {
     public function index()
     {
-        $matkul = Matkul::orderBy('nama')->get();
-        return view('matkul.index', compact('matkul'));
+        $matkuls = Matkul::orderBy('nama')->get();
+        return view('matkul.index', compact('matkuls'));
     }
 
     public function create()
